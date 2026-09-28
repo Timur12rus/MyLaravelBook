@@ -4,74 +4,74 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
+    --background: 210 45% 98%;
+    --foreground: 216 33% 17%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    --card-foreground: 216 33% 17%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
+    --popover-foreground: 216 33% 17%;
+    --primary: 211 85% 42%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 211 48% 93%;
+    --secondary-foreground: 215 35% 25%;
+    --muted: 211 40% 94%;
+    --muted-foreground: 215 16% 44%;
+    --accent: 211 55% 92%;
+    --accent-foreground: 215 35% 25%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --radius: 0.5rem;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 212 30% 88%;
+    --input: 212 30% 86%;
+    --ring: 211 85% 42%;
+    --radius: 0.625rem;
+    --chart-1: 211 85% 52%;
+    --chart-2: 199 78% 46%;
+    --chart-3: 217 60% 40%;
+    --chart-4: 187 60% 44%;
+    --chart-5: 224 70% 62%;
+    --sidebar-background: 210 45% 98%;
+    --sidebar-foreground: 216 25% 30%;
+    --sidebar-primary: 211 85% 42%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 211 50% 93%;
+    --sidebar-accent-foreground: 215 35% 25%;
+    --sidebar-border: 212 30% 88%;
+    --sidebar-ring: 211 85% 42%;
   }
 
   .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
+    --background: 217 35% 7%;
+    --foreground: 212 32% 92%;
+    --card: 217 32% 10%;
+    --card-foreground: 212 32% 92%;
+    --popover: 217 32% 10%;
+    --popover-foreground: 212 32% 92%;
+    --primary: 211 92% 62%;
+    --primary-foreground: 217 45% 9%;
+    --secondary: 217 26% 15%;
+    --secondary-foreground: 212 30% 90%;
+    --muted: 217 26% 14%;
+    --muted-foreground: 214 15% 64%;
+    --accent: 217 28% 17%;
+    --accent-foreground: 212 30% 92%;
+    --destructive: 0 62% 45%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 217 20% 19%;
+    --input: 217 20% 22%;
+    --ring: 211 92% 62%;
+    --chart-1: 211 92% 62%;
+    --chart-2: 199 80% 55%;
+    --chart-3: 217 70% 55%;
+    --chart-4: 187 70% 50%;
+    --chart-5: 224 80% 70%;
+    --sidebar-background: 217 35% 7%;
+    --sidebar-foreground: 212 20% 75%;
+    --sidebar-primary: 211 92% 62%;
+    --sidebar-primary-foreground: 217 45% 9%;
+    --sidebar-accent: 217 28% 15%;
+    --sidebar-accent-foreground: 212 30% 90%;
+    --sidebar-border: 217 20% 19%;
+    --sidebar-ring: 211 92% 62%;
   }
 }
 
@@ -82,16 +82,19 @@
   body {
     @apply bg-background text-foreground;
   }
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
 }
 
 /* ── Читалка книги ─────────────────────────────────────────────── */
 
 :root {
-  --code-bg: 220 14% 96%;
+  --code-bg: 212 44% 96%;
 }
 
 .dark {
-  --code-bg: 220 14% 10%;
+  --code-bg: 218 30% 10%;
 }
 
 .code-block {
@@ -106,27 +109,39 @@
   display: block;
 }
 
+/* Тонкий скроллбар у оглавления */
+.book-toc::-webkit-scrollbar {
+  width: 5px;
+}
+.book-toc::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: hsl(var(--primary) / 0.25);
+}
+.book-toc::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 /* Подсветка синтаксиса — светлая тема */
-.tk-c { color: #71717a; font-style: italic; }
-.tk-s { color: #0a7c42; }
-.tk-k { color: #7c3aed; }
-.tk-v { color: #a92057; }
+.tk-c { color: #7c8aa0; font-style: italic; }
+.tk-s { color: #0c7a4d; }
+.tk-k { color: #5f4bd8; }
+.tk-v { color: #b02a5b; }
 .tk-n { color: #b45309; }
-.tk-f { color: #1d4ed8; }
-.tk-t { color: #1665a8; }
-.tk-a { color: #9a6700; }
-.tk-e { color: #c02690; }
+.tk-f { color: #1a6fd4; }
+.tk-t { color: #0e7490; }
+.tk-a { color: #946200; }
+.tk-e { color: #c026d3; }
 
 /* Подсветка синтаксиса — тёмная тема */
-.dark .tk-c { color: #8a8a93; }
-.dark .tk-s { color: #8fd18f; }
-.dark .tk-k { color: #c4b5fd; }
-.dark .tk-v { color: #f9a8d4; }
-.dark .tk-n { color: #fbbf24; }
-.dark .tk-f { color: #93c5fd; }
-.dark .tk-t { color: #93c5fd; }
-.dark .tk-a { color: #fcd34d; }
-.dark .tk-e { color: #f472b6; }
+.dark .tk-c { color: #7e8ba3; }
+.dark .tk-s { color: #7fd6a4; }
+.dark .tk-k { color: #b6a8fb; }
+.dark .tk-v { color: #f7a8c8; }
+.dark .tk-n { color: #fbc36b; }
+.dark .tk-f { color: #7cb8fb; }
+.dark .tk-t { color: #67d4e8; }
+.dark .tk-a { color: #fbd66b; }
+.dark .tk-e { color: #f470da; }
 
 /* ── Печать / сохранение в PDF ─────────────────────────────────── */
 
@@ -139,7 +154,7 @@
   html,
   body {
     background: #fff !important;
-    color: #111 !important;
+    color: #1e293b !important;
   }
 
   .no-print {
@@ -162,17 +177,22 @@
   h1 {
     font-size: 21pt !important;
     margin: 0 0 10pt !important;
+    color: #0f3a6d !important;
   }
 
   h2 {
     font-size: 15pt !important;
     margin: 16pt 0 7pt !important;
+    padding-bottom: 3pt !important;
+    border-bottom: 1pt solid #bfdbfe !important;
+    color: #0f3a6d !important;
     break-after: avoid;
   }
 
   h3 {
     font-size: 12.5pt !important;
     margin: 12pt 0 5pt !important;
+    color: #1e3a5f !important;
     break-after: avoid;
   }
 
@@ -191,9 +211,15 @@
     margin: 5pt 0 !important;
   }
 
+  hr {
+    border: 0 !important;
+    height: 0.6pt !important;
+    background: #cbd5e1 !important;
+  }
+
   .code-block {
-    background: #f6f8fa !important;
-    border: 0.6pt solid #d0d7de !important;
+    background: #f5f9ff !important;
+    border: 0.6pt solid #c9ddf5 !important;
     border-radius: 4pt;
     break-inside: avoid;
   }
@@ -207,11 +233,13 @@
   }
 
   .code-block > div:first-child {
-    background: #eef0f3 !important;
+    background: #e8f1fc !important;
+    border-bottom: 0.6pt solid #c9ddf5 !important;
   }
 
   blockquote {
-    background: #f5f5f5 !important;
+    background: #f0f7ff !important;
+    border-left-color: #93c5fd !important;
     break-inside: avoid;
   }
 
@@ -225,13 +253,13 @@
     text-decoration: none !important;
   }
 
-  .tk-c { color: #6e7781 !important; }
-  .tk-s { color: #06682c !important; }
-  .tk-k { color: #6639ba !important; }
-  .tk-v { color: #8d1c50 !important; }
-  .tk-n { color: #8a4b08 !important; }
-  .tk-f { color: #1447b8 !important; }
-  .tk-t { color: #114d80 !important; }
+  .tk-c { color: #64748b !important; }
+  .tk-s { color: #0c6b44 !important; }
+  .tk-k { color: #4f46c8 !important; }
+  .tk-v { color: #9d2450 !important; }
+  .tk-n { color: #92400e !important; }
+  .tk-f { color: #1a5fb8 !important; }
+  .tk-t { color: #0e6680 !important; }
   .tk-a { color: #7d5a00 !important; }
-  .tk-e { color: #9d1f6e !important; }
+  .tk-e { color: #a21caf !important; }
 }

@@ -12,9 +12,9 @@ function renderBlock(block: Block, key: React.Key, inQuote: boolean): ReactNode 
       const Tag = `h${block.level}` as "h1" | "h2" | "h3" | "h4";
       const cls =
         block.level === 1
-          ? "mb-8 mt-2 text-3xl font-bold tracking-tight sm:text-4xl"
+          ? "mb-8 mt-2 text-3xl font-bold tracking-tight text-[hsl(213_55%_25%)] sm:text-4xl dark:text-sky-100"
           : block.level === 2
-            ? "mb-4 mt-12 border-b pb-2 text-2xl font-bold tracking-tight"
+            ? "mb-4 mt-12 border-b-2 border-primary/15 pb-2 text-2xl font-bold tracking-tight text-[hsl(213_55%_25%)] dark:border-primary/25 dark:text-sky-100"
             : block.level === 3
               ? "mb-3 mt-10 text-xl font-semibold"
               : "mb-2 mt-8 text-lg font-semibold";
@@ -27,7 +27,7 @@ function renderBlock(block: Block, key: React.Key, inQuote: boolean): ReactNode 
 
     case "paragraph":
       return (
-        <p key={key} className={inQuote ? "my-2 leading-7" : "my-4 leading-7 text-foreground/90"}>
+        <p key={key} className={inQuote ? "my-2 leading-7" : "my-4 leading-7 text-foreground/85"}>
           {renderInline(block.children)}
         </p>
       );
@@ -39,7 +39,7 @@ function renderBlock(block: Block, key: React.Key, inQuote: boolean): ReactNode 
       return (
         <blockquote
           key={key}
-          className="my-6 rounded-r-lg border-l-4 border-primary/50 bg-muted/60 px-5 py-3"
+          className="my-6 rounded-r-xl border-l-4 border-primary/60 bg-primary/[0.05] px-5 py-3"
         >
           {block.blocks.map((b, i) => renderBlock(b, `${String(key)}-${i}`, true))}
         </blockquote>
@@ -55,7 +55,7 @@ function renderBlock(block: Block, key: React.Key, inQuote: boolean): ReactNode 
             <thead>
               <tr>
                 {block.head.map((cell, i) => (
-                  <th key={i} className="border-b bg-muted/70 px-3 py-2 text-left font-semibold">
+                  <th key={i} className="border-b border-primary/20 bg-primary/[0.07] px-3 py-2 text-left font-semibold text-[hsl(213_55%_28%)] dark:text-sky-100">
                     {renderInline(cell)}
                   </th>
                 ))}
@@ -77,7 +77,12 @@ function renderBlock(block: Block, key: React.Key, inQuote: boolean): ReactNode 
       );
 
     case "hr":
-      return <hr key={key} className="my-10 border-border" />;
+      return (
+        <hr
+          key={key}
+          className="my-10 h-px border-0 bg-gradient-to-r from-transparent via-primary/30 to-transparent"
+        />
+      );
   }
 }
 
@@ -95,7 +100,7 @@ function renderList(
       start={ordered ? start : undefined}
       className={`my-3 space-y-1.5 pl-6 leading-7 text-foreground/90 ${
         ordered ? "list-decimal" : "list-disc"
-      } marker:text-muted-foreground/70 ${nested ? "mt-1.5" : "my-4"}`}
+      } marker:text-primary/60 ${nested ? "mt-1.5" : "my-4"}`}
     >
       {items.map((item, i) => (
         <li key={i}>
@@ -129,7 +134,7 @@ function renderInline(inlines: Inline[], keyPrefix = ""): ReactNode {
         return (
           <code
             key={key}
-            className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-pink-700 dark:text-pink-300"
+            className="rounded-md bg-primary/[0.08] px-1.5 py-0.5 font-mono text-[0.85em] font-medium text-blue-800 dark:bg-primary/15 dark:text-sky-200"
           >
             {node.v}
           </code>
@@ -149,7 +154,7 @@ function renderInline(inlines: Inline[], keyPrefix = ""): ReactNode {
             href={node.href}
             target={node.href.startsWith("http") ? "_blank" : undefined}
             rel="noopener noreferrer"
-            className="font-medium text-blue-700 underline decoration-blue-400/50 underline-offset-2 transition-colors hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300"
+            className="font-medium text-primary underline decoration-primary/40 underline-offset-2 transition-colors hover:text-primary/80 dark:text-sky-400 dark:decoration-sky-400/50 dark:hover:text-sky-300"
           >
             {renderInline(node.c, `${key}-`)}
           </a>

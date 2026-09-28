@@ -4,6 +4,17 @@ import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { tokenize } from "@/lib/book/highlight";
 
+const LANG_DOTS: Record<string, string> = {
+  php: "bg-indigo-400",
+  blade: "bg-rose-400",
+  bash: "bg-emerald-400",
+  sql: "bg-sky-400",
+  dotenv: "bg-amber-400",
+  json: "bg-orange-300",
+  css: "bg-blue-400",
+  text: "bg-slate-300",
+};
+
 const LANG_LABELS: Record<string, string> = {
   php: "PHP",
   blade: "Blade",
@@ -31,8 +42,9 @@ export function CodeBlock({ code, lang }: { code: string; lang: string }) {
 
   return (
     <div className="code-block my-6 overflow-hidden rounded-xl border border-border">
-      <div className="flex items-center justify-between border-b border-border/70 px-4 py-1.5">
-        <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+      <div className="flex items-center justify-between border-b border-border/70 bg-muted/50 px-4 py-1.5">
+        <span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+          <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${LANG_DOTS[lang] ?? "bg-slate-300"}`} />
           {LANG_LABELS[lang] ?? lang}
         </span>
         <button
