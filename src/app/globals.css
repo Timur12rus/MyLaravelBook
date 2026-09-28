@@ -89,16 +89,13 @@
 
 /* ── Читалка книги ─────────────────────────────────────────────── */
 
-:root {
-  --code-bg: 212 44% 96%;
-}
-
-.dark {
-  --code-bg: 218 30% 10%;
-}
-
+/* Блоки кода и терминала всегда тёмные — в обеих темах */
 .code-block {
-  background-color: hsl(var(--code-bg));
+  background-color: hsl(218 28% 12%);
+}
+
+.code-block pre {
+  color: hsl(213 30% 88%);
 }
 
 .chapter {
@@ -121,27 +118,16 @@
   background: transparent;
 }
 
-/* Подсветка синтаксиса — светлая тема */
-.tk-c { color: #7c8aa0; font-style: italic; }
-.tk-s { color: #0c7a4d; }
-.tk-k { color: #5f4bd8; }
-.tk-v { color: #b02a5b; }
-.tk-n { color: #b45309; }
-.tk-f { color: #1a6fd4; }
-.tk-t { color: #0e7490; }
-.tk-a { color: #946200; }
-.tk-e { color: #c026d3; }
-
-/* Подсветка синтаксиса — тёмная тема */
-.dark .tk-c { color: #7e8ba3; }
-.dark .tk-s { color: #7fd6a4; }
-.dark .tk-k { color: #b6a8fb; }
-.dark .tk-v { color: #f7a8c8; }
-.dark .tk-n { color: #fbc36b; }
-.dark .tk-f { color: #7cb8fb; }
-.dark .tk-t { color: #67d4e8; }
-.dark .tk-a { color: #fbd66b; }
-.dark .tk-e { color: #f470da; }
+/* Подсветка синтаксиса — палитра для тёмного фона блоков кода */
+.tk-c { color: #7e8ba3; font-style: italic; }
+.tk-s { color: #7fd6a4; }
+.tk-k { color: #b6a8fb; }
+.tk-v { color: #f7a8c8; }
+.tk-n { color: #fbc36b; }
+.tk-f { color: #7cb8fb; }
+.tk-t { color: #67d4e8; }
+.tk-a { color: #fbd66b; }
+.tk-e { color: #f470da; }
 
 /* ── Печать / сохранение в PDF ─────────────────────────────────── */
 
@@ -230,11 +216,16 @@
     font-size: 8.5pt !important;
     line-height: 1.45 !important;
     padding: 7pt 9pt !important;
+    color: #1e293b !important;
   }
 
   .code-block > div:first-child {
     background: #e8f1fc !important;
     border-bottom: 0.6pt solid #c9ddf5 !important;
+  }
+
+  .code-lang {
+    color: #475569 !important;
   }
 
   blockquote {

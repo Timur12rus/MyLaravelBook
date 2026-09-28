@@ -41,9 +41,9 @@ export function CodeBlock({ code, lang }: { code: string; lang: string }) {
   };
 
   return (
-    <div className="code-block my-6 overflow-hidden rounded-xl border border-border">
-      <div className="flex items-center justify-between border-b border-border/70 bg-muted/50 px-4 py-1.5">
-        <span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+    <div className="code-block my-6 overflow-hidden rounded-xl border border-slate-800 shadow-md shadow-slate-900/10">
+      <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.05] px-4 py-1.5">
+        <span className="code-lang flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-slate-400">
           <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${LANG_DOTS[lang] ?? "bg-slate-300"}`} />
           {LANG_LABELS[lang] ?? lang}
         </span>
@@ -51,16 +51,16 @@ export function CodeBlock({ code, lang }: { code: string; lang: string }) {
           type="button"
           onClick={copy}
           aria-label="Скопировать код"
-          className="no-print flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="no-print flex h-7 w-7 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-white/10 hover:text-slate-100"
         >
           {copied ? (
-            <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            <Check className="h-3.5 w-3.5 text-emerald-400" />
           ) : (
             <Copy className="h-3.5 w-3.5" />
           )}
         </button>
       </div>
-      <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed">
+      <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed text-slate-200">
         <code>
           {tokens.map((tok, i) =>
             tok.type === "p" ? (
