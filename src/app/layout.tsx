@@ -6,8 +6,9 @@ import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Preview | Giga Studio",
-  description: "Next.js 16 template with TypeScript, shadcn/ui, and Tailwind CSS",
+  title: "BBoard — учебник по PHP и Laravel",
+  description:
+    "Учебник-практикум по современному PHP 8.2+ и Laravel: строим доску объявлений BBoard. Теория, код, подводные камни и задачи.",
 };
 
 export default function RootLayout({

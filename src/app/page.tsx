@@ -1,26 +1,31 @@
-import { Logo } from "@/components/logo";
+import fs from "node:fs";
+import path from "node:path";
+import { inlineToText, parseMarkdown, type Chapter } from "@/lib/book/markdown";
+import { BookReader } from "@/components/book/book-reader";
 
-export default function IndexPage() {
-  return (
-    <div className="flex min-h-screen flex-col">
-      {/* Hero */}
-      <main className="flex flex-1 items-center justify-center px-4">
-        <div className="max-w-2xl space-y-6 text-center">
-          <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-            Шаблон Next.js готов к работе
-          </h1>
-          <p className="text-lg text-muted-foreground">
-            Воплотите идею в готовое веб-приложение!
-          </p>
-        </div>
-      </main>
+function loadChapters(): Chapter[] {
+  const dir = path.join(process.cwd(), "book");
+  const files = fs
+    .readdirSync(dir)
+    .filter((file) => file.endsWith(".md"))
+    .sort();
 
-      {/* Footer */}
-      <footer className="mb-4 flex items-center justify-center">
-        <div className="flex items-center rounded-xl bg-neutral-900 px-4 py-2 text-neutral-100">
-          <Logo className="h-5 w-auto" />
-        </div>
-      </footer>
-    </div>
-  );
+  return files.map((file) => {
+    const markdown = fs.readFileSync(path.join(dir, file), "utf8");
+    const blocks = parseMarkdown(markdown);
+    const firstHeading = blocks.find(
+      (block) => block.type === "heading" && block.level === 1
+    );
+    const title =
+      firstHeading && firstHeading.type === "heading"
+        ? inlineToText(firstHeading.children)
+        : file.replace(/\.md$/, "");
+
+    return { slug: file.replace(/\.md$/, ""), title, blocks };
+  });
+}
+
+export default function HomePage() {
+  const chapters = loadChapters();
+  return <BookReader chapters={chapters} />;
 }
