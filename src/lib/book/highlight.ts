@@ -16,6 +16,7 @@ const SQL_KEYWORDS =
 
 const rules: Record<string, Rule[]> = {
   php: [
+    { type: "t", re: /<\?php|<\?=|\?>/y },
     { type: "c", re: /\/\*[\s\S]*?\*\//y },
     { type: "c", re: /(?:\/\/|#)[^\n]*/y },
     { type: "s", re: /'(?:[^'\\]|\\.)*'/y },

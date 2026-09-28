@@ -52,16 +52,20 @@ function parseBlockLines(lines: string[]): Block[] {
       continue;
     }
 
-    const fence = line.match(/^```(\S*)\s*$/);
+    const fence = line.match(/^(\s*)```(\S*)\s*$/);
     if (fence) {
+      // Блок мог быть записан с отступом внутри пункта списка — убираем его из кода.
+      const dedent = fence[1].length
+        ? new RegExp(`^ {1,${fence[1].length}}`)
+        : null;
       const code: string[] = [];
       i++;
-      while (i < lines.length && !/^```\s*$/.test(lines[i])) {
-        code.push(lines[i]);
+      while (i < lines.length && !/^\s*```\s*$/.test(lines[i])) {
+        code.push(dedent ? lines[i].replace(dedent, "") : lines[i]);
         i++;
       }
       i++; // закрывающий фенс или конец файла
-      blocks.push({ type: "code", lang: fence[1] || "text", code: code.join("\n") });
+      blocks.push({ type: "code", lang: fence[2] || "text", code: code.join("\n") });
       continue;
     }
 
@@ -121,7 +125,7 @@ function parseBlockLines(lines: string[]): Block[] {
       const l = lines[i];
       if (
         para.length > 0 &&
-        (/^```/.test(l) ||
+        (/^\s*```/.test(l) ||
           /^#{1,6}\s/.test(l) ||
           /^\s*>/.test(l) ||
           /^\s*\|/.test(l) ||
@@ -195,7 +199,8 @@ function parseListAt(
     }
 
     // Строка-продолжение элемента (с отступом глубже уровня списка).
-    if (items.length > 0 && indentOf(line) >= baseIndent + 2) {
+    // Фенс кода продолжением не является — закрываем список, блок обработает верхний уровень.
+    if (items.length > 0 && indentOf(line) >= baseIndent + 2 && !/^\s*```/.test(line)) {
       const last = items[items.length - 1];
       if (last.subs.length === 0) {
         last.text += " " + line.trim();
